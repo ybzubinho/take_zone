@@ -1,0 +1,100 @@
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+        <a class="sidebar-brand brand-logo text-decoration-none" href="/admin/dashboard">
+            <span style="font-size: 2rem; font-weight: bold; color: #fff; letter-spacing: -1px;">Compare</span><span
+                style="font-size: 2rem; font-weight: bold; background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent; margin-left: 2px;">Pro</span>
+        </a>
+        <a class="sidebar-brand brand-logo-mini text-decoration-none" href="/admin/dashboard">
+            <span style="font-size: 2rem; font-weight: bold; color: #fff; letter-spacing: -1px;">CP</span>
+        </a>
+    </div>
+    <ul class="nav">
+        <li class="nav-item profile">
+            <div class="profile-desc">
+                <div class="profile-pic">
+                    <div class="count-indicator">
+                        <img class="img-xs rounded-circle "
+                            src="<%= (userData?.image && userData.image.trim() !== '') ? userData.image : '/assets/images/faces/face15.jpg' %>"
+                            alt="">
+                        <span class="count bg-success"></span>
+                    </div>
+                    <div class="profile-name">
+                        <h5 class="mb-0 font-weight-normal">
+                            <%= (userData && userData.name) ? userData.name : '' %>
+                        </h5>
+                        <span>
+                            <%= (userData && userData.role) ? userData.role : '' %>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li class="nav-item nav-category">
+            <span class="nav-link">Modules</span>
+        </li>
+
+        <li class="nav-item menu-items">
+            <a class="nav-link" href="/admin/dashboard">
+                <span class="menu-icon">
+                    <i class="mdi mdi-speedometer"></i>
+                </span>
+                <span class="menu-title">Dashboard</span>
+            </a>
+        </li>
+
+        <li class="nav-item menu-items">
+            <a class="nav-link" href="/admin/users">
+                <span class="menu-icon">
+                    <i class="mdi mdi-account-multiple"></i>
+                </span>
+                <span class="menu-title">Users</span>
+            </a>
+        </li>
+
+        <li class="nav-item menu-items">
+            <a class="nav-link" href="/admin/teams">
+                <span class="menu-icon">
+                    <i class="mdi mdi-account-group"></i>
+                </span>
+                <span class="menu-title">Teams</span>
+            </a>
+        </li>
+
+        <li class="nav-item menu-items">
+            <a class="nav-link" data-bs-toggle="collapse" href="#featured-comparison-menu" aria-expanded="false"
+                aria-controls="featured-comparison-menu">
+                <span class="menu-icon">
+                    <i class="mdi mdi-star"></i>
+                </span>
+                <span class="menu-title">Featured Comparisons</span>
+                <!-- <i class="menu-arrow"></i> -->
+            </a>
+            <div class="collapse" id="featured-comparison-menu">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item"> <a class="nav-link" href="/admin/featured-comparisons/create">Create New</a>
+                    </li>
+                    <li class="nav-item"> <a class="nav-link" href="/admin/featured-comparisons">List</a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="nav-item menu-items">
+            <a class="nav-link" data-bs-toggle="collapse" href="#ranks-menu" aria-expanded="false"
+                aria-controls="ranks-menu">
+                <span class="menu-icon">
+                    <i class="mdi mdi-trophy"></i>
+                </span>
+                <span class="menu-title">Ranks</span>
+                <!-- <i class="menu-arrow"></i> -->
+            </a>
+            <div class="collapse" id="ranks-menu">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item"> <a class="nav-link" href="/admin/players">QB Players List</a></li>
+                    <li class="nav-item"> <a class="nav-link" href="#">Rankings</a></li>
+                </ul>
+            </div>
+        </li>
+    </ul>
+</nav>

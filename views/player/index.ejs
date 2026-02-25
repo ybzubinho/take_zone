@@ -1,0 +1,92 @@
+<link href="https://cdn.datatables.net/v/bs4/dt-2.3.2/datatables.min.css" rel="stylesheet"
+    integrity="sha384-fE7frHQNLGzNl8eKcpGtCoE9nL3u5ijqXo8qfQhibuVrrUk9S+YNzm15kj8XPkJr" crossorigin="anonymous">
+<script defer src="https://cdn.datatables.net/v/bs4/dt-2.3.2/datatables.min.js"
+    integrity="sha384-XCm0OMKqt/5lsXFDSL+83p4zx4Mb5SwKLZQzOW96xQUOaqaIl4x8j5ntyRAfyQl9"
+    crossorigin="anonymous"></script>
+
+<div class="content-wrapper" style="min-height: 81vh; max-height: 100%;">
+    <div class="page-header">
+        <h3 class="page-title"> QB Players </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/players">QB Players</a></li>
+                <li class="breadcrumb-item active" aria-current="page">List</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="card-title mb-0">QB Players List</h4>
+                        
+                        <div class="d-flex align-items-center gap-2">
+                        <% if (category.is_published) { %>
+                            <div class="">
+                                <span class="badge btn btn-danger">Published</span>
+                            </div>
+                        <% } else { %>
+                            <div class="">
+                                <span class="badge btn btn-primary">Publish</span>
+                            </div>
+                        <% } %>
+                            <a href="/admin/submissions" class="btn btn-warning">Submissions</a>
+                        <a class="nav-link btn btn-success create-new-button" href="/admin/players/create">+ Create
+                            New</a>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="playersTable" class="table table-striped" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>SL No.</th>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Team</th>
+                                    <th>Team Color</th>
+                                    <th>Tier</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        $('#playersTable').DataTable({
+            processing: true,
+            serverSide: true,
+            scrollX: true,
+            ajax: {
+                url: '/admin/players/datatable',
+                type: 'GET'
+            },
+            columns: [
+                {
+                    data: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false
+                },
+                { data: 'image' },
+                { data: 'name' },
+                { data: 'team' },
+                { data: 'team_color' },
+                { data: 'tier' },
+                { data: 'position' },
+                { data: 'status' },
+                { data: 'actions', orderable: false, searchable: false }
+            ]
+        });
+    });
+</script>

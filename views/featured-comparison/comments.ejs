@@ -1,0 +1,236 @@
+<style>
+    /* ===== COLORS ===== */
+    :root {
+        --dark-bg: #12141b;
+        --card-bg: #1b1f2a;
+        --reply-bg: #222738;
+        --accent: #0771df;
+        --accent-hover: #005bb5;
+        --text-light: #e5e5e5;
+    }
+
+    /* ===== GENERAL ===== */
+    .content-wrapper {
+        background-color: var(--dark-bg);
+        color: var(--text-light);
+    }
+
+    .text-accent {
+        color: var(--accent) !important;
+    }
+
+    .text-gradient {
+        background: linear-gradient(90deg, #0771df, #8a2be2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== CARD & COMMENT STYLES ===== */
+    .card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .comment-card {
+        background: linear-gradient(145deg, #1b1f2a, #161922);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: 0.25s ease-in-out;
+    }
+
+    .comment-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(0, 200, 255, 0.1);
+    }
+
+    .comment-text {
+        line-height: 1.5;
+        font-size: 0.95rem;
+    }
+
+    /* ===== REPLIES ===== */
+    .replies-section {
+        background-color: var(--reply-bg);
+        border-radius: 10px;
+        padding: 10px 15px;
+    }
+
+    .reply-item {
+        background-color: #282c3a;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: 0.2s;
+    }
+
+    .reply-item:hover {
+        background-color: #30364a;
+        border-color: var(--accent);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-outline-accent {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .btn-outline-accent:hover {
+        background-color: var(--accent);
+        color: #fff;
+    }
+
+    .btn-danger {
+        background: #e74c3c !important;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background: #c0392b !important;
+    }
+
+    .btn-sm {
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 0.8rem;
+    }
+
+    /* ===== ALERT ===== */
+    .alert-outline-info {
+        border: 1px solid var(--accent);
+        background-color: rgba(0, 200, 255, 0.05);
+        color: var(--accent);
+    }
+</style>
+
+
+<div class="content-wrapper" style="min-height: 81vh;">
+    <div class="page-header mb-4">
+        <h3 class="page-title text-gradient">
+            <i class="mdi mdi-comment-text-multiple-outline text-accent"></i>
+            Comments — <%= comparison.title %>
+        </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent p-0">
+                <li class="breadcrumb-item">
+                    <a href="/admin/featured-comparisons" class="text-accent">Featured Comparisons</a>
+                </li>
+                <li class="breadcrumb-item active text-light" aria-current="page">
+                    Comments
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 grid-margin stretch-card">
+            <div class="card shadow-xl border-0 bg-dark-gradient">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="card-title text-light mb-0">
+                            <i class="mdi mdi-comment-multiple-outline text-accent"></i> All Comments
+                        </h4>
+                        <a href="/admin/featured-comparisons" class="btn btn-outline-accent btn-sm">
+                            <i class="mdi mdi-arrow-left"></i> Back
+                        </a>
+                    </div>
+
+                    <% if (comments.length===0) { %>
+                        <div class="alert alert-outline-info text-center text-muted fw-bold py-3 rounded">
+                            No comments found for this comparison.
+                        </div>
+                        <% } %>
+
+                            <% comments.forEach((comment)=> { %>
+                                <div class="comment-card rounded-3 p-4 mb-4">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h6 class="mb-1 text-accent">
+                                                <i class="mdi mdi-account-circle-outline"></i>
+                                                <%= comment.userId ? comment.userId.name : "Guest User" %>
+                                            </h6>
+                                            <p class="mb-2 text-light comment-text">
+                                                <%= comment.text %>
+                                            </p>
+                                            <div class="small text-muted d-flex gap-3 align-items-center">
+                                                <span><i class="mdi mdi-thumb-up-outline text-success"></i>
+                                                    <%= comment.likes %>
+                                                </span>
+                                                <span><i class="mdi mdi-thumb-down-outline text-danger"></i>
+                                                    <%= comment.dislikes %>
+                                                </span>
+                                                <span><i class="mdi mdi-clock-outline text-warning"></i>
+                                                    <%= new Date(comment.createdAt).toLocaleString() %>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="text-end">
+                                            <% if (comment.replies && comment.replies.length> 0) { %>
+                                                <button class="btn btn-sm btn-outline-accent toggle-replies-btn me-2"
+                                                    data-id="<%= comment._id %>">
+                                                    <i class="mdi mdi-eye-outline"></i> View Replies (<%=
+                                                        comment.replies.length %>)
+                                                </button>
+                                                <% } %>
+                                                    <a href="/admin/featured-comparisons/comments/delete/<%= comment._id %>"
+                                                        onclick="return confirm('Are you sure you want to delete this comment and all its replies?');"
+                                                        class="btn btn-sm btn-danger delete-comment-btn me-2">
+                                                        <i class="mdi mdi-delete"></i>
+                                                    </a>
+                                        </div>
+                                    </div>
+
+                                    <% if (comment.replies && comment.replies.length> 0) { %>
+                                        <div class="replies-section mt-3 ps-3 border-start border-accent d-none"
+                                            id="replies-<%= comment._id %>">
+                                            <% comment.replies.forEach(reply=> { %>
+                                                <div
+                                                    class="reply-item p-3 rounded mb-3 d-flex justify-content-between align-items-start">
+                                                    <div>
+                                                        <h6 class="mb-1 text-accent">
+                                                            <i class="mdi mdi-reply text-accent"></i>
+                                                            <%= reply.userId ? reply.userId.name : "Guest User" %>
+                                                        </h6>
+                                                        <p class="mb-1 text-light small">
+                                                            <%= reply.text %>
+                                                        </p>
+                                                        <div class="small text-muted d-flex gap-3 align-items-center">
+                                                            <span><i class="mdi mdi-thumb-up-outline text-success"></i>
+                                                                <%= reply.likes %>
+                                                            </span>
+                                                            <span><i class="mdi mdi-thumb-down-outline text-danger"></i>
+                                                                <%= reply.dislikes %>
+                                                            </span>
+                                                            <span><i class="mdi mdi-clock-outline text-warning"></i>
+                                                                <%= new Date(reply.createdAt).toLocaleString() %>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <a href="/admin/featured-comparisons/comments/reply/delete/<%= reply._id %>"
+                                                        class="btn btn-sm btn-danger delete-reply-btn"
+                                                        onclick="return confirm('Are you sure you want to delete this reply?');">
+                                                        <i class="mdi mdi-delete"></i>
+                                                    </a>
+                                                </div>
+                                                <% }) %>
+                                        </div>
+                                        <% } %>
+                                </div>
+                                <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".toggle-replies-btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                const section = document.getElementById(`replies-${this.dataset.id}`);
+                const showing = section.classList.toggle("d-none");
+                this.innerHTML = showing
+                    ? `<i class="mdi mdi-eye-outline"></i> View Replies (${section.children.length})`
+                    : `<i class="mdi mdi-eye-off-outline"></i> Hide Replies`;
+            });
+        });
+    });
+</script>

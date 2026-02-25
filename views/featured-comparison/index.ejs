@@ -1,0 +1,160 @@
+<link href="https://cdn.datatables.net/v/bs4/dt-2.3.2/datatables.min.css" rel="stylesheet"
+    integrity="sha384-fE7frHQNLGzNl8eKcpGtCoE9nL3u5ijqXo8qfQhibuVrrUk9S+YNzm15kj8XPkJr" crossorigin="anonymous">
+<script defer src="https://cdn.datatables.net/v/bs4/dt-2.3.2/datatables.min.js"
+    integrity="sha384-XCm0OMKqt/5lsXFDSL+83p4zx4Mb5SwKLZQzOW96xQUOaqaIl4x8j5ntyRAfyQl9"
+    crossorigin="anonymous"></script>
+
+
+<style>
+    .star-container {
+        display: inline-block;
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-right: 8px;
+        cursor: pointer;
+    }
+
+    .star-icon {
+        position: absolute;
+        top: 10PX;
+        left: 0;
+        font-size: 16px;
+        transition: all 0.2s ease;
+        color: #ccc;
+    }
+
+    .star-icon.hover {
+        color: #ffc107;
+        transform: scale(1.2);
+    }
+
+    .star-icon.selected {
+        color: #ffc107;
+    }
+
+    .star-icon:not(.selected) {
+        color: #eee;
+    }
+
+    .star-icon.hover {
+        color: #ffc107;
+    }
+</style>
+
+
+<div class="content-wrapper" style="min-height: 81vh; max-height: 100%;">
+    <div class="page-header">
+        <h3 class="page-title"> Featured Comparison </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/featured-comparisons">Featured Comparisons</a></li>
+                <li class="breadcrumb-item active" aria-current="page">List</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="card-title mb-0">Featured Comparisons List</h4>
+                        <a class="nav-link btn btn-success create-new-button"
+                            href="/admin/featured-comparisons/create">+ Create New</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="featuredComparisonsTable" class="table table-striped" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>SL No.</th>
+                                    <th>Title</th>
+                                    <th>Subtitle</th>
+                                    <th>Player A</th>
+                                    <th>Player B</th>
+                                    <th>Player C</th>
+                                    <th>Player D</th>
+                                    <th>Total Votes</th>
+                                    <th>Total Comments</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#featuredComparisonsTable').DataTable({
+            processing: true,
+            serverSide: true,
+            scrollX: true,
+            ajax: {
+                url: '/admin/featured-comparisons/datatable',
+                type: 'GET'
+            },
+            columns: [
+                {
+                    data: 'DT_RowIndex',
+                    orderable: false,
+                    searchable: false,
+                    render: function (data, type, row, meta) {
+                        let starClass = row.is_featured ? 'selected' : '';
+                        if (row.is_active) {
+                            return `
+                            <a href="/admin/featured-comparisons/mark-featured/${row.id}" 
+                            class="star-container" 
+                            title="${row.is_featured ? 'Unmark Featured' : 'Mark as Featured'}">
+                                <i class="fas fa-star star-icon ${starClass}" data-id="${row.id}"></i>
+                            </a>
+                            ${data}
+                        `;
+                        } else {
+                            return data;
+                        }
+                    }
+                },
+                { data: 'title' },
+                { data: 'subtitle' },
+                { data: 'playerA.name' },
+                { data: 'playerB.name' },
+                { data: 'playerC.name' },
+                { data: 'playerD.name' },
+                {
+                    data: 'totalVotes',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'commentsCount',
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'is_active', render: function (data, type, row) {
+                        if (data) {
+                            return '<a href="/admin/featured-comparisons/change-status/' + row.id + '" class="badge bg-success text-decoration-none" title="Deactivate">Published</a>';
+                        }
+                        return '<a href="/admin/featured-comparisons/change-status/' + row.id + '" class="badge bg-danger text-decoration-none" title="Activate">Unpublished</a>';
+                    },
+                    orderable: false,
+                    searchable: false
+                },
+                { data: 'actions', orderable: false, searchable: false }
+            ]
+        });
+
+        // Hover effects for stars
+        $('#featuredComparisonsTable').on('mouseenter', '.star-container, .star-icon', function () {
+            const rowId = $(this).data('id');
+            $(`.star-icon[data-id="${rowId}"]`).addClass('hover');
+        }).on('mouseleave', '.star-container, .star-icon', function () {
+            const rowId = $(this).data('id');
+            $(`.star-icon[data-id="${rowId}"]`).removeClass('hover');
+        });
+    });
+</script>

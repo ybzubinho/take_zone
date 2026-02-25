@@ -1,0 +1,76 @@
+<link href="https://cdn.datatables.net/v/bs4/dt-2.3.2/datatables.min.css" rel="stylesheet"
+    integrity="sha384-fE7frHQNLGzNl8eKcpGtCoE9nL3u5ijqXo8qfQhibuVrrUk9S+YNzm15kj8XPkJr" crossorigin="anonymous">
+<script defer src="https://cdn.datatables.net/v/bs4/dt-2.3.2/datatables.min.js"
+    integrity="sha384-XCm0OMKqt/5lsXFDSL+83p4zx4Mb5SwKLZQzOW96xQUOaqaIl4x8j5ntyRAfyQl9"
+    crossorigin="anonymous"></script>
+
+<div class="content-wrapper" style="min-height: 81vh; max-height: 100%;">
+    <div class="page-header">
+        <h3 class="page-title">Users </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/users">Users</a></li>
+                <li class="breadcrumb-item active" aria-current="page">List</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="card-title mb-0">Users List</h4>
+                        <!-- <a class="nav-link btn btn-success create-new-button"
+                            href="/admin/featured-comparisons/create">+ Create New</a> -->
+                    </div>
+                    <div class="table-responsive">
+                        <table id="usersTable" class="table table-striped" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>SL No.</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>DOB</th>
+                                    <th>Gender</th>
+                                    <th>City</th>
+                                    <th>State</th>
+                                    <th>Zip</th>
+                                    <th>Favorite Team</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#usersTable').DataTable({
+            processing: true,
+            serverSide: true,
+            scrollX: true,
+            ajax: {
+                url: '/admin/users/datatable',
+                type: 'GET'
+            },
+            columns: [
+                {
+                    data: 'slNo',
+                    orderable: false,
+                    searchable: false,
+                },
+                { data: 'name' },
+                { data: 'email' },
+                { data: 'dob' },
+                { data: 'gender' },
+                { data: 'city' },
+                { data: 'state' },
+                { data: 'zip' },
+                { data: 'favoriteTeam' }
+            ]
+        });
+    });
+</script>

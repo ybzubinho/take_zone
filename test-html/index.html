@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<script src="https://accounts.google.com/gsi/client" async></script>
+
+	<script>
+		function handleCredentialResponse(response) {
+
+			const token = response.credential;
+
+			console.log('token', token);
+			
+
+			fetch("http://localhost:7070/api/V1/auth/google/validate-id-token", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ token })
+			})
+			.then(res => res.json())
+			.then(data => {
+				console.log("Backend response:", data);
+			})
+			.catch(err => {
+				console.error("Login error:", err);
+			});
+		}
+	</script>
+</head>
+
+<body>
+	<!-- g_id_onload contains Google Identity Services settings -->
+	<div id="g_id_onload" data-auto_prompt="false" data-callback="handleCredentialResponse"
+		data-client_id="784212449470-01ehiu2oqlpa0br842hj5je2tlekpk7s.apps.googleusercontent.com"></div>
+
+	<!-- g_id_signin places the button on a page and supports customization -->
+	<div class="g_id_signin" data-theme="filled_blue"></div>
+</body>
+
+</html>

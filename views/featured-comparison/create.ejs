@@ -1,0 +1,360 @@
+<div class="content-wrapper" style="min-height: 81vh; max-height: 100%;">
+    <div class="page-header">
+        <h3 class="page-title"> Featured Comparison </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/featured-comparisons">Featured Comparison</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Create</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="row">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Create Featured Comparison</h4>
+                    <form class="forms-sample" action="/admin/featured-comparisons/store" method="POST"
+                        enctype="multipart/form-data">
+                        <div class="row">
+
+
+                            <div class="form-group col-md-6">
+                                <label for="title">Title <span>*</span></label>
+                                <input type="text" class="form-control <%= errors.title ? 'is-invalid' : '' %>"
+                                    id="title" name="title" placeholder="Title"
+                                    value="<%= oldInput && oldInput.title ? oldInput.title : '' %>">
+                                <% if (errors && errors.title) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.title %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="subtitle">Subtitle </label>
+                                <input type="text" class="form-control" id="subtitle" name="subtitle"
+                                    placeholder="Subtitle"
+                                    value="<%= oldInput && oldInput.subtitle ? oldInput.subtitle : '' %>">
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_a">Player A <span>*</span></label>
+                                <input type="text" class="form-control <%= errors.player_a ? 'is-invalid' : '' %>"
+                                    id="player_a" name="player_a" placeholder="Player A"
+                                    value="<%= oldInput && oldInput.player_a ? oldInput.player_a : '' %>">
+                                <% if (errors && errors.player_a) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_a %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_a_image">Player A Image <span>*</span></label>
+                                <div class="input-group d-flex align-items-center">
+                                    <input type="file" name="player_a_image" id="player_a_image"
+                                        class="file-upload-default d-none" accept="image/*">
+                                    <input type="text" class="form-control file-upload-info" disabled
+                                        placeholder="Upload Player A Image">
+                                    <span class="input-group-append ms-2">
+                                        <button class="file-upload-browse btn btn-primary" type="button"
+                                            onclick="document.getElementById('player_a_image').click()">Upload</button>
+                                    </span>
+                                </div>
+                                <% if (errors && errors.player_a_image) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_a_image %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+
+                            <div class="form-group col-md-6">
+                                <label for="player_b">Player B <span>*</span></label>
+                                <input type="text" class="form-control <%= errors.player_b ? 'is-invalid' : '' %>"
+                                    id="player_b" name="player_b" placeholder="Player B"
+                                    value="<%= oldInput && oldInput.player_b ? oldInput.player_b : '' %>">
+                                <% if (errors && errors.player_b) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_b %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_b_image">Player B Image <span>*</span></label>
+                                <div class="input-group d-flex align-items-center">
+                                    <input type="file" name="player_b_image" id="player_b_image"
+                                        class="file-upload-default d-none" accept="image/*">
+                                    <input type="text" class="form-control file-upload-info" disabled
+                                        placeholder="Upload Player B Image">
+                                    <span class="input-group-append ms-2">
+                                        <button class="file-upload-browse btn btn-primary" type="button"
+                                            onclick="document.getElementById('player_b_image').click()">Upload</button>
+                                    </span>
+                                </div>
+                                <% if (errors && errors.player_b_image) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_b_image %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_c">Player C</label>
+                                <input type="text" class="form-control <%= errors.player_c ? 'is-invalid' : '' %>"
+                                    id="player_c" name="player_c" placeholder="Player C"
+                                    value="<%= oldInput && oldInput.player_c ? oldInput.player_c : '' %>">
+                                <% if (errors && errors.player_c) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_c %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_c_image">Player C Image</label>
+                                <div class="input-group d-flex align-items-center">
+                                    <input type="file" name="player_c_image" id="player_c_image"
+                                        class="file-upload-default d-none" accept="image/*">
+                                    <input type="text" class="form-control file-upload-info" disabled
+                                        placeholder="Upload Player C Image">
+                                    <span class="input-group-append ms-2">
+                                        <button class="file-upload-browse btn btn-primary" type="button"
+                                            onclick="document.getElementById('player_c_image').click()">Upload</button>
+                                    </span>
+                                </div>
+                                <% if (errors && errors.player_c_image) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_c_image %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_d">Player D</label>
+                                <input type="text" class="form-control <%= errors.player_d ? 'is-invalid' : '' %>"
+                                    id="player_d" name="player_d" placeholder="Player D"
+                                    value="<%= oldInput && oldInput.player_d ? oldInput.player_d : '' %>">
+                                <% if (errors && errors.player_d) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_d %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_d_image">Player D Image</label>
+                                <div class="input-group d-flex align-items-center">
+                                    <input type="file" name="player_d_image" id="player_d_image"
+                                        class="file-upload-default d-none" accept="image/*">
+                                    <input type="text" class="form-control file-upload-info" disabled
+                                        placeholder="Upload Player D Image">
+                                    <span class="input-group-append ms-2">
+                                        <button class="file-upload-browse btn btn-primary" type="button"
+                                            onclick="document.getElementById('player_d_image').click()">Upload</button>
+                                    </span>
+                                </div>
+                                <% if (errors && errors.player_d_image) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.player_d_image %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="category">Category <span>*</span></label>
+                                <select class="form-select <%= errors.category ? 'is-invalid' : '' %>" id="category"
+                                    name="category">
+                                    <option value="">Choose...</option>
+                                    <% if (typeof categories !=='undefined' && categories.length> 0) { %>
+                                        <% categories.forEach(function(category) { %>
+                                            <option value="<%= category._id %>" <%=oldInput &&
+                                                oldInput.category==category._id ? 'selected' : 'selected' %>>
+                                                <%= category.name %>
+                                            </option>
+                                            <% }); %>
+                                                <% } else { %>
+                                                    <option disabled>No active categories found</option>
+                                                    <% } %>
+                                </select>
+                                <% if (errors && errors.category) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.category %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="is_active">Status</label>
+                                <select class="form-select <%= errors.is_active ? 'is-invalid' : '' %>" id="is_active"
+                                    name="is_active">
+                                    <% var createStatus=(oldInput && typeof oldInput.is_active !=='undefined' ) ?
+                                        oldInput.is_active : '1' ; %>
+                                        <option value="1" <%=createStatus=='1' ? 'selected' : '' %>>Published</option>
+                                        <option value="0" <%=createStatus=='0' ? 'selected' : '' %>>Unpublished</option>
+                                </select>
+                                <% if (errors && errors.is_active) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.is_active %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="player_d">Schedule Post</label>
+                                <input type="datetime-local" class="form-control <%= errors.schedule_post_time ? 'is-invalid' : '' %>"
+                                    id="schedule_post_time" name="schedule_post_time"
+                                    value="<%= oldInput && oldInput.schedule_post_time ? oldInput.schedule_post_time : '' %>">
+                                <% if (errors && errors.schedule_post_time) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.schedule_post_time %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                        </div>
+                        <button type="submit" class="btn btn-primary me-2">Submit</button>
+                        <a class="btn btn-dark" href="/admin/featured-comparisons">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Crop Modal -->
+<div id="cropperModal" class="modal" style="display:none; position:fixed; top:0; left:0; 
+    width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1050; align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:15px; border-radius:8px; max-width:600px; width:90%; text-align:center;">
+        <h5>Crop Image</h5>
+        <div>
+            <img id="cropperImage" style="max-width:100%; max-height:400px;" />
+        </div>
+        <div class="mt-3">
+            <button id="cropSave" class="btn btn-primary">Save</button>
+            <button id="cropClose" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- <script>
+    document.querySelectorAll('.file-upload-default').forEach(input => {
+        input.addEventListener('change', function () {
+            let fileName = this.files.length > 0 ? this.files[0].name : '';
+            this.closest('.input-group').querySelector('.file-upload-info').value = fileName;
+        });
+    });
+</script> -->
+
+<script>
+    let cropper;
+    let currentInput;
+
+    // File input change
+    document.querySelectorAll('.file-upload-default').forEach(input => {
+        input.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                let reader = new FileReader();
+                currentInput = this;
+                reader.onload = function (e) {
+                    let modal = document.getElementById('cropperModal');
+                    let image = document.getElementById('cropperImage');
+                    image.src = e.target.result;
+                    modal.style.display = "flex";
+
+                    // destroy old cropper instance if exists
+                    if (cropper) {
+                        cropper.destroy();
+                    }
+                    cropper = new Cropper(image, {
+                        aspectRatio: 1, // change as per requirement
+                        viewMode: 1,
+                        autoCropArea: 1
+                    });
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    });
+
+    // Save cropped image
+    document.getElementById('cropSave').addEventListener('click', function () {
+        let canvas = cropper.getCroppedCanvas({
+            width: 300, // output size
+            height: 300
+        });
+
+        // Convert canvas to blob for form submission
+        canvas.toBlob(blob => {
+            let file = new File([blob], currentInput.files[0].name, { type: "image/png" });
+
+            // Replace input file with cropped one
+            let dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            currentInput.files = dataTransfer.files;
+
+            // update file name in text input
+            currentInput.closest('.input-group').querySelector('.file-upload-info').value = file.name;
+
+            // Close modal
+            document.getElementById('cropperModal').style.display = "none";
+        }, 'image/png');
+    });
+
+    // Close modal
+    document.getElementById('cropClose').addEventListener('click', function () {
+        document.getElementById('cropperModal').style.display = "none";
+        if (cropper) cropper.destroy();
+    });
+</script>
+
+<script>
+    // Convert schedule_post_time (datetime-local) from local time to UTC ISO before submitting
+    (function () {
+        const form = document.querySelector('form.forms-sample');
+        if (!form) return;
+
+        form.addEventListener('submit', function (e) {
+            try {
+                const dtInput = document.getElementById('schedule_post_time');
+                if (!dtInput) return;
+
+                const localValue = dtInput.value; // format: YYYY-MM-DDTHH:MM
+                if (!localValue) return; // nothing to do
+
+                if(localValue.trim()==''){
+                    return; // nothing to do
+                }
+
+                // Parse components to ensure consistent local interpretation across browsers
+                const parts = localValue.split('T');
+                if (parts.length < 2) return;
+                const dateParts = parts[0].split('-').map(Number);
+                const timeParts = parts[1].split(':').map(Number);
+                const year = dateParts[0];
+                const month = (dateParts[1] || 1) - 1; // JS months are 0-based
+                const day = dateParts[2] || 1;
+                const hour = timeParts[0] || 0;
+                const minute = timeParts[1] || 0;
+
+                const localDate = new Date(year, month, day, hour, minute);
+                const utcIso = localDate.toISOString(); // in UTC
+
+                // Create a hidden input with the same name and UTC value, then remove name from original
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = dtInput.name || 'schedule_post_time';
+                hidden.value = utcIso;
+                form.appendChild(hidden);
+
+                // Prevent duplicate fields by removing the name on the visible input
+                dtInput.removeAttribute('name');
+            } catch (err) {
+                // If anything goes wrong, allow form submission with original value (best-effort)
+                console.error('Failed to convert schedule_post_time to UTC:', err);
+            }
+        });
+    })();
+</script>

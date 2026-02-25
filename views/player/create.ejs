@@ -1,0 +1,232 @@
+<div class="content-wrapper" style="min-height: 81vh; max-height: 100%;">
+    <div class="page-header">
+        <h3 class="page-title">QB Players</h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/players">QB Players</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Create</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Create QB Player</h4>
+                    <form class="forms-sample" action="/admin/players/store" method="POST"
+                        enctype="multipart/form-data">
+                        <div class="row">
+                            <!-- Name -->
+                            <div class="form-group col-md-6">
+                                <label for="name">Name <span>*</span></label>
+                                <input type="text" class="form-control <%= errors.name ? 'is-invalid' : '' %>" id="name"
+                                    name="name" placeholder="Name"
+                                    value="<%= oldInput && oldInput.name ? oldInput.name : '' %>">
+                                <% if (errors && errors.name) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.name %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <!-- Image Upload -->
+                            <div class="form-group col-md-6">
+                                <label for="image">Image</label>
+                                <div class="input-group d-flex align-items-center">
+                                    <!-- Hidden file input -->
+                                    <input type="file" name="image" id="image" class="file-upload-default d-none"
+                                        accept="image/*">
+
+                                    <!-- Display field -->
+                                    <input type="text" class="form-control file-upload-info" placeholder="Upload Image"
+                                        disabled>
+
+                                    <!-- Upload button -->
+                                    <label class="btn btn-primary ms-2 mb-0" for="image">Upload</label>
+                                </div>
+                                <% if (errors && errors.image) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.image %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <!-- Team -->
+                            <div class="form-group col-md-6">
+                                <label for="team">Team</label>
+                                <input type="text" class="form-control <%= errors.team ? 'is-invalid' : '' %>" id="team"
+                                    name="team" placeholder="Team"
+                                    value="<%= oldInput && oldInput.team ? oldInput.team : '' %>">
+                                <% if (errors && errors.team) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.team %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <!-- Tier -->
+                            <div class="form-group col-md-6">
+                                <label for="tier">Tier <span>*</span></label>
+                                <select class="form-select <%= errors.tier ? 'is-invalid' : '' %>" id="tier" name="tier"
+                                    required>
+                                    <option value="">Choose...</option>
+                                    <% if (typeof tiers !=='undefined' && tiers.length> 0) { %>
+                                        <% tiers.forEach(function(tier) { %>
+                                            <option value="<%= tier._id %>" <%= (oldInput && oldInput.tier==tier._id) ? 'selected' : '' %> <%= (typeof category !== 'undefined' && category && category.is_published && tier.name != 'Unranked') ? 'disabled' : '' %> >
+                                                <%= tier.name %> (<%= tier.comment %>)
+                                            </option>
+                                            <% }); %>
+                                                <% } else { %>
+                                                    <option disabled>No active tiers found</option>
+                                                    <% } %>
+                                </select>
+                                <% if (errors && errors.tier) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.tier %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <!-- Team Color 1-->
+                            <div class="form-group col-md-6">
+                                <label for="color">Team Color 1</label>
+                                <input type="color" class="form-control <%= errors.color_1 ? 'is-invalid' : '' %>"
+                                    id="color_1" name="color_1" placeholder="Ex: #d32c31"
+                                    value="<%= oldInput && oldInput.color_1 ? oldInput.color_1 : '' %>">
+                                <% if (errors && errors.color_1) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.color_1 %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                             <!-- Team Color 2-->
+                            <div class="form-group col-md-6">
+                                <label for="color">Team Color 2</label>
+                                <input type="color" class="form-control <%= errors.color_2 ? 'is-invalid' : '' %>"
+                                    id="color_2" name="color_2" placeholder="Ex: #d32c31"
+                                    value="<%= oldInput && oldInput.color_2 ? oldInput.color_2 : '' %>">
+                                <% if (errors && errors.color_2) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.color_2 %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <!-- Position -->
+                            <div class="form-group col-md-6">
+                                <label for="position">Position (In Tier) <span>*</span></label>
+                                <input type="text" class="form-control <%= errors.position ? 'is-invalid' : '' %>"
+                                    id="position" name="position" placeholder="Ex: 1, 2, 3 ..."
+                                    value="<%= oldInput && oldInput.position ? oldInput.position : '' %>">
+                                <% if (errors && errors.position) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.position %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="form-group col-md-6">
+                                <label for="is_active">Status</label>
+                                <select class="form-select <%= errors.is_active ? 'is-invalid' : '' %>" id="is_active"
+                                    name="is_active">
+                                    <% var createStatus=(oldInput && typeof oldInput.is_active !=='undefined' ) ?
+                                        oldInput.is_active : '1' ; %>
+                                        <option value="1" <%=createStatus=='1' ? 'selected' : '' %>>Active</option>
+                                        <option value="0" <%=createStatus=='0' ? 'selected' : '' %>>Inactive</option>
+                                </select>
+                                <% if (errors && errors.is_active) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.is_active %>
+                                    </div>
+                                    <% } %>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary me-2">Submit</button>
+                        <a class="btn btn-dark" href="/admin/players">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Crop Modal -->
+<div id="cropperModal" class="modal" style="display:none; position:fixed; top:0; left:0; 
+    width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1050; align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:15px; border-radius:8px; max-width:600px; width:90%; text-align:center;">
+        <h5>Crop Image</h5>
+        <div>
+            <img id="cropperImage" style="max-width:100%; max-height:400px;" />
+        </div>
+        <div class="mt-3">
+            <button id="cropSave" class="btn btn-primary">Save</button>
+            <button id="cropClose" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Cropper JS -->
+<script>
+    let cropper;
+    let currentInput;
+
+    const fileInput = document.getElementById('image');
+    const modal = document.getElementById('cropperModal');
+    const cropImage = document.getElementById('cropperImage');
+
+    // On file select
+    fileInput.addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            currentInput = this;
+            reader.onload = function (e) {
+                cropImage.src = e.target.result;
+                modal.style.display = "flex";
+
+                if (cropper) cropper.destroy();
+                cropper = new Cropper(cropImage, {
+                    aspectRatio: 1,
+                    viewMode: 1,
+                    autoCropArea: 1
+                });
+            };
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    // Save cropped image
+    document.getElementById('cropSave').addEventListener('click', function () {
+        if (!cropper) return;
+
+        cropper.getCroppedCanvas({
+            width: 300,
+            height: 300
+        }).toBlob(blob => {
+            const file = new File([blob], currentInput.files[0].name, { type: "image/png" });
+
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            currentInput.files = dataTransfer.files;
+
+            currentInput.closest('.input-group').querySelector('.file-upload-info').value = file.name;
+
+            modal.style.display = "none";
+            cropper.destroy();
+            cropper = null;
+        }, 'image/png');
+    });
+
+    // Close modal without saving
+    document.getElementById('cropClose').addEventListener('click', function () {
+        modal.style.display = "none";
+        if (cropper) cropper.destroy();
+        cropper = null;
+
+        // Reset file input to allow reselect
+        if (currentInput) currentInput.value = "";
+    });
+</script>

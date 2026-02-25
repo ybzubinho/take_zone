@@ -1,0 +1,59 @@
+<div class="content-wrapper" style="min-height: 81vh; max-height: 100%;">
+    <div class="page-header">
+        <h3 class="page-title">Team</h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/teams">Team</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Edit Team</h4>
+                    <form class="forms-sample" action="/admin/teams/update/<%= team._id %>" method="POST">
+                        <div class="row">
+
+                            <!-- Name -->
+                            <div class="form-group col-md-6">
+                                <label for="team_name">Name <span>*</span></label>
+                                <input type="text" class="form-control <%= errors.team_name ? 'is-invalid' : '' %>"
+                                    id="team_name" name="team_name" placeholder="Name"
+                                    value="<%= oldInput.team_name || team.team_name %>">
+                                <% if (errors && errors.team_name) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.team_name %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="form-group col-md-6">
+                                <label for="is_active">Status</label>
+                                <select class="form-select <%= errors.is_active ? 'is-invalid' : '' %>" id="is_active"
+                                    name="is_active">
+                                    <% var editStatus=(oldInput && typeof oldInput.is_active !=='undefined' ) ?
+                                        oldInput.is_active : (team && team.is_active ? '1' : '0' ); %>
+                                        <option value="1" <%=editStatus=='1' ? 'selected' : '' %>>Active</option>
+                                        <option value="0" <%=editStatus=='0' ? 'selected' : '' %>>Inactive</option>
+                                </select>
+                                <% if (errors && errors.is_active) { %>
+                                    <div class="text-danger error mt-1">
+                                        <%= errors.is_active %>
+                                    </div>
+                                    <% } %>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary me-2">Update</button>
+                        <a class="btn btn-dark" href="/admin/teams">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

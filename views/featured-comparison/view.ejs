@@ -1,0 +1,176 @@
+<div class="content-wrapper" style="min-height: 81vh; max-height: 100%;">
+    <div class="page-header">
+        <h3 class="page-title"> Featured Comparison </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/featured-comparisons">Featured Comparisons</a></li>
+                <li class="breadcrumb-item active" aria-current="page">View</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Comparison Details Card -->
+    <div class="row">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title text-center mt-2">Featured Comparison Details</h4>
+                </div>
+
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Category:</strong>
+                            <p>
+                                <%= comparison.categoryId.name || '' %>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Title:</strong>
+                            <p>
+                                <%= comparison.title || '' %>
+                            </p>
+                        </div>
+                        <div class="col-md-12">
+                            <strong>Subtitle:</strong>
+                            <p>
+                                <%= comparison.subtitle %>
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Players -->
+                    <h5 class="mb-3">Players</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="border rounded p-3">
+                                <h6>Player A</h6>
+                                <% if (comparison.playerA.image) { %>
+                                    <img src="<%= comparison.playerA.image %>" alt="Player A"
+                                        class="img-fluid mb-2" style="max-height: 150px;">
+                                    <% } %>
+                                        <p><strong>Name:</strong>
+                                            <%= comparison.playerA.name || '' %>
+                                        </p>
+                                        <p><strong>Short Code:</strong>
+                                            <%= comparison.playerA.shortCode || '' %>
+                                        </p>
+                                        <p><strong>Votes:</strong>
+                                            <%= comparison.playerA.votes || 0 %>
+                                        </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="border rounded p-3">
+                                <h6>Player B</h6>
+                                <% if (comparison.playerB.image) { %>
+                                    <img src="<%= comparison.playerB.image %>" alt="Player B"
+                                        class="img-fluid mb-2" style="max-height: 150px;">
+                                    <% } %>
+                                        <p><strong>Name:</strong>
+                                            <%= comparison.playerB.name || '' %>
+                                        </p>
+                                        <p><strong>Short Code:</strong>
+                                            <%= comparison.playerB.shortCode || '' %>
+                                        </p>
+                                        <p><strong>Votes:</strong>
+                                            <%= comparison.playerB.votes || 0 %>
+                                        </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3" v-if="comparison.playerC?.name">
+                            <div class="border rounded p-3">
+                                <h6>Player C</h6>
+                                <% if (comparison.playerC.image) { %>
+                                    <img src="<%= comparison.playerC.image %>" alt="Player C"
+                                        class="img-fluid mb-2" style="max-height: 150px;">
+                                    <% } %>
+                                        <p><strong>Name:</strong>
+                                            <%= comparison.playerC.name %>
+                                        </p>
+                                        <p><strong>Short Code:</strong>
+                                            <%= comparison.playerC.shortCode %>
+                                        </p>
+                                        <p><strong>Votes:</strong>
+                                            <%= comparison.playerC.votes %>
+                                        </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3" v-if="comparison.playerD?.name">
+                            <div class="border rounded p-3">
+                                <h6>Player D</h6>
+                                <% if (comparison.playerD.image) { %>
+                                    <img src="<%= comparison.playerD.image %>" alt="Player D"
+                                        class="img-fluid mb-2" style="max-height: 150px;">
+                                    <% } %>
+                                        <p><strong>Name:</strong>
+                                            <%= comparison.playerD.name %>
+                                        </p>
+                                        <p><strong>Short Code:</strong>
+                                            <%= comparison.playerD.shortCode %>
+                                        </p>
+                                        <p><strong>Votes:</strong>
+                                            <%= comparison.playerD.votes %>
+                                        </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Stats -->
+                    <h5 class="mb-3">Statistics</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <strong>Total Votes:</strong>
+                            <p>
+                                <%= comparison.totalVotes %>
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Comments:</strong>
+                            <p>
+                                <%= comparison.commentsCount %>
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Shares:</strong>
+                            <p>
+                                <%= comparison.sharesCount %>
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Status -->
+                    <h5 class="mb-3">Status</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Published:</strong>
+                            <p>
+                                <span class="badge" :class="comparison.is_active ? 'bg-success' : 'bg-danger'">
+                                    <%= comparison.is_active ? 'Published' : 'Unpublished' %>
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Featured:</strong>
+                            <p>
+                                <span class="badge" :class="comparison.is_featured ? 'bg-primary' : 'bg-secondary'">
+                                    <%= comparison.is_featured ? 'Featured' : 'Not Featured' %>
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="/admin/featured-comparisons" class="btn btn-secondary">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
